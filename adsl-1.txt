@@ -1,0 +1,47 @@
+
+
+#include <iostream>
+using namespace std;
+
+void moveZerosToEnd(int arr[], int n, int &zeroCount) {
+    int index = 0; // Position for non-zero elements
+    zeroCount = 0;
+
+    // Move non-zero elements to the front
+    for (int i = 0; i < n; i++) {
+        if (arr[i] != 0) {
+            arr[index++] = arr[i];
+        } else {
+            zeroCount++; // Count zeros
+        }
+    }
+    // Fill remaining positions with 0
+    while (index < n) {
+        arr[index++] = 0;
+    }
+}
+
+int main() {
+    int n;
+    cout << "Enter size of array: ";
+    cin >> n;
+
+    int arr[n];
+    cout << "Enter array elements: ";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int zeroCount = 0;
+    moveZerosToEnd(arr, n, zeroCount);
+
+    cout << "Array after moving zeros to end: ";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+
+    cout << "Number of zeros in array: " << zeroCount << endl;
+
+    return 0;
+}
